@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  The source of preview.png at the repo root. Put a demo mode screenshot of the panel at
+  docs/preview/panel.png, then render from the repo root:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+    --screenshot="$PWD/preview.png" --window-size=1100,520 --force-device-scale-factor=2 \
+    --hide-scrollbars "file://$PWD/docs/preview/index.html"
+
+  The logo is docs/brand/wordmark-rule-dark.svg, copied unchanged from the PulseCzar brand files.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PulseCzar Monitors</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1100px; height: 520px; overflow: hidden; }
+  body {
+    display: flex;
+    background: radial-gradient(ellipse at 80% 0%, #1d2026 0%, #16181d 60%) #16181d;
+    color: #e8edea;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+
+  .text { width: 540px; padding: 44px 0 0 60px; display: flex; flex-direction: column; }
+  .label { font-size: 13px; letter-spacing: 0.35em; color: #8b919c; }
+  .title {
+    --logo: 240px;
+    font-size: 48px; font-weight: 700; letter-spacing: -0.035em; line-height: 1;
+    margin-top: 24px; white-space: nowrap;
+  }
+  /* Sits the wordmark's baseline (y 50.14 of 84.06 in a 304.65 wide box) on the text baseline. */
+  .logo { width: var(--logo); margin-right: 14px; vertical-align: calc(var(--logo) * -33.92 / 304.65); }
+  .tagline { font-size: 19px; color: #c9ced6; margin-top: 20px; }
+  .features { list-style: none; margin: 10px 0 0 20px; }
+  .features li { font-size: 16px; color: #c9ced6; line-height: 1; margin-top: 14px; }
+  .features li::before { content: "→"; color: #3ddc84; margin-right: 14px; }
+  .install {
+    margin-top: auto; margin-bottom: 40px; width: 460px; padding: 14px 18px;
+    background: #101216; border: 1px solid #2a2d35;
+    font: 13px/1.5 "SF Mono", Menlo, monospace; color: #e8edea; white-space: pre;
+  }
+
+  .panel { flex: 1; display: flex; align-items: center; justify-content: center; padding-right: 20px; }
+  .panel img {
+    display: block; max-height: 456px; max-width: 480px;
+    border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+</style>
+</head>
+<body>
+  <main class="text">
+    <div class="label">HERDR MOD</div>
+    <h1 class="title"><img class="logo" src="../brand/wordmark-rule-dark.svg" alt="PulseCzar">Monitors</h1>
+    <p class="tagline">Your PulseCzar monitors in the Herdr sidebar.</p>
+    <ul class="features">
+      <li>Every monitor by name, with status and uptime</li>
+      <li>Filter by status and type, or search by name</li>
+      <li>A status dot for your status bar</li>
+    </ul>
+    <pre class="install">Read ~/.config/herdr-app/AGENTS.md,
+then add the mod in
+github.com/pulseczar-com/herdr-pulseczar-monitors.
+Follow its RECIPE.md.</pre>
+  </main>
+  <div class="panel">
+    <img src="panel.png" alt="The PulseCzar Monitors panel in demo mode">
+  </div>
+</body>
+</html>

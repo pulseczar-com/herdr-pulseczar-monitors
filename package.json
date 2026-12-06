@@ -1,0 +1,8 @@
+{
+  "name": "herdr-pulseczar-monitors",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

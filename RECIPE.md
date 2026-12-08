@@ -21,7 +21,7 @@ A **PulseCzar** button in the tab bar opens a sidebar panel: the account summary
 2. Check the CLI: `pulseczar auth status`. If it is missing, point them to <https://github.com/pulseczar-com/cli#install>. If it is not signed in, ask them to run `pulseczar auth login`. Read only is enough.
 3. Put `mods/pulseczar-monitors` in `~/.config/herdr-app/mods/`.
 4. Run `command -v pulseczar` in the user's login shell. If the result is not in `/usr/bin`, `/bin`, `/usr/sbin` or `/sbin`, create `~/.config/herdr-app/mods/pulseczar-monitors/config.json` with `{ "cliPath": "<that full path>" }`, or set `cliPath` in the file if it exists. The Herdr app runs with that short PATH and finds no program outside it. Otherwise no config file is needed.
-5. If the user has their own layout and tab bar, edit them. If they use Herdr's stock ones, first run `herdr-app do layout.clone '{"name":"main","as":"main-pulseczar"}'` and `herdr-app do mod.clone '{"name":"tabs","as":"tabs-pulseczar"}'`, then edit the copies. A cloned layout keeps its mod references, so set `content.mod` of its `tabs` block to `tabs-pulseczar`.
+5. If the user has their own layout and tab bar, edit them. If they use Herdr's stock ones, first run `herdr-app do layout.clone '{"name":"main","as":"main-pulseczar"}'`. Clone the tab-bar mod that `content.mod` of the layout's `tabs` block names (`sheet-tabs` since Herdr 0.1.19, `tabs` before), for example `herdr-app do mod.clone '{"name":"sheet-tabs","as":"tabs-pulseczar"}'`, then edit the copies. A cloned layout keeps its mod references, so set `content.mod` of its `tabs` block to `tabs-pulseczar`.
 6. In the layout, add this block to the `panel-body` stack: `{"id": "pulseczar-monitors", "type": "block", "content": {"mod": "pulseczar-monitors"}}`.
 7. Ask the user for the button label (default "PulseCzar"). In the tab-bar mod, add a line like Herdr's Files button: `panelButton("pulseczar-monitors", "PulseCzar", "mods/pulseczar-monitors/icon.svg")`.
 8. Ask whether they want the tab bar line. If yes, add it as below.
@@ -79,7 +79,9 @@ The command runs through a shell, so a pipe changes the label. To hide the word:
 
 Optional. A small dot and a short word in the user's own status bar, read again every 30 seconds: green "All Monitors Up", red "1 down", gray for stale or new monitors, and gray "PulseCzar ?" when the status is unknown or the CLI fails. "All Monitors Up" means that no monitor is down, stale or new; paused monitors do not count.
 
-The user's status bar may differ from this. Herdr's stock one is the `workspace-status` mod. Edit the user's own copy. If they use the stock one, run `herdr-app do mod.clone '{"name":"workspace-status","as":"workspace-status-pulseczar"}'`, and set `content.mod` of that block in the user's own layout to `workspace-status-pulseczar`. If their layout is stock too, clone it first as in install step 5.
+Herdr 0.1.19 removed the stock status bar, the `workspace-status` mod. If the user's layout has no status bar, skip this section.
+
+The user's status bar may differ from this. Edit the user's own copy. If they use the stock one, run `herdr-app do mod.clone '{"name":"workspace-status","as":"workspace-status-pulseczar"}'`, and set `content.mod` of that block in the user's own layout to `workspace-status-pulseczar`. If their layout is stock too, clone it first as in install step 5.
 
 Add `exec`, `checking` and `settings` to the import from `"herdr"`. Add above the class:
 

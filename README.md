@@ -79,6 +79,7 @@ Pull this repo again. If you copied the mod folder, copy the new files over it. 
 - `npm test` runs the tests.
 - `herdr-app check mods/pulseczar-monitors` checks the mod.
 - [docs/design.md](docs/design.md) describes the data contract and the display.
+- [CONTRIBUTING.md](CONTRIBUTING.md) says what a pull request needs.
 
 ## License
 
